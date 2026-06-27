@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kumari Peak Trail — Bengaluru Trails</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@300;400;500;600&display=swap&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── DESIGN TOKENS ── */
+  :root {
+    /* Colours */
+    --ink:        #1A2318;
+    --stone:      #F0EDE6;
+    --amber:      #D4892A;
+    --amber-lt:   #F2B15A;
+    --green:      #3D6B47;
+    --green-dk:   #2A4B32;
+    --mist:       #8A9B8E;
+    --border:     #D8D4CC;
+    --white:      #FFFFFF;
+    --red:        #C0392B;
+
+    /* 8pt spacing scale (1 unit = 8px = 0.5rem) */
+    --s1:  0.25rem;  /* 4px  */
+    --s2:  0.5rem;   /* 8px  */
+    --s3:  0.75rem;  /* 12px */
+    --s4:  1rem;     /* 16px */
+    --s5:  1.5rem;   /* 24px */
+    --s6:  2rem;     /* 32px */
+    --s7:  2.5rem;   /* 40px */
+    --s8:  3rem;     /* 48px */
+
+    /* Typography scale (5 sizes, not 13) */
+    --text-xs:   0.75rem;   /* 12px — labels, meta */
+    --text-sm:   0.875rem;  /* 14px — body, reviews */
+    --text-base: 1rem;      /* 16px — default */
+    --text-lg:   1.25rem;   /* 20px — card values */
+    --text-xl:   1.5rem;    /* 24px — h2, widget headers */
+
+    /* Radii — single token */
+    --radius-sm:  0.375rem;  /* 6px  — badges, chips */
+    --radius-md:  0.75rem;   /* 12px — cards, alerts */
+    --radius-lg:  1rem;      /* 16px — large cards */
+    --radius-pill: 2rem;     /* buttons, tags */
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--stone);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: var(--text-base);
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--s6);
+    height: 56px;
+    background: transparent;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  .nav.scrolled {
+    background: var(--ink);
+    box-shadow: 0 2px 16px rgba(0,0,0,.25);
+  }
+  .nav-logo {
+    font-family: 'Source Serif 4', serif;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: var(--s5); align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,.75);
+    text-decoration: none;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--amber);
+    color: var(--white);
+    padding: var(--s2) var(--s4);
+    border-radius: var(--radius-pill);
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--amber-lt); color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 88vh;
+    min-height: 560px;
+    overflow: hidden;
+    display: flex; align-items: flex-end;
+    margin-bottom: 0; /* override section spacing — action bar sits flush below */
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(15,25,15,.2) 0%, rgba(15,25,15,.72) 100%),
+      url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: var(--s6) var(--s6) var(--s7);
+    max-width: 860px;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: var(--s2);
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: var(--radius-pill);
+    padding: var(--s1) var(--s3);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.9);
+    margin-bottom: var(--s4);
+  }
+  .hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+  .hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: var(--s3);
+  }
+  .hero-location {
+    display: flex; align-items: center; gap: var(--s2);
+    color: rgba(255,255,255,.7);
+    font-size: var(--text-sm);
+    margin-bottom: var(--s5);
+  }
+  .hero-location svg { color: var(--amber); flex-shrink: 0; }
+  .hero-stats { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: flex-start; }
+  .hero-stat {
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: var(--radius-md);
+    padding: var(--s3) var(--s4);
+    color: var(--white);
+    text-align: center;
+    min-width: 84px;
+  }
+  .hero-stat-val {
+    font-family: 'Source Serif 4', serif;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    display: block;
+    line-height: 1;
+  }
+  .hero-stat-lbl {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: rgba(255,255,255,.6);
+    margin-top: var(--s1);
+    display: block;
+  }
+  .hero-stat--accent .hero-stat-val { color: #F0A8A0; }
+
+  /* ── ACTION BAR ── */
+  .action-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 var(--s6); /* match page-body horizontal padding */
+    height: 56px;
+    display: flex; align-items: center; gap: var(--s4);
+    position: sticky; top: 56px; z-index: 90;
+  }
+  .rating-row {
+    display: flex; align-items: center; gap: var(--s2);
+    flex: 1;
+  }
+  .stars { display: flex; gap: 2px; }
+  .star { color: var(--amber); font-size: var(--text-base); line-height: 1; }
+  .rating-val {
+    font-family: 'Source Serif 4', serif;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .rating-count { color: var(--mist); font-size: var(--text-sm); }
+  .action-btns { display: flex; gap: var(--s2); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--s2);
+    padding: var(--s2) var(--s4);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .18s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--green); color: var(--white); }
+  .btn-primary:hover { background: var(--green-dk); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--ink); background: var(--stone); }
+
+  /* ── MAIN LAYOUT ── */
+  .page-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Left edge aligns with action bar */
+    padding: var(--s6) var(--s6) var(--s8);
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: var(--s6);
+    align-items: start;
+  }
+  .side-col {
+    position: sticky;
+    top: calc(56px + 56px + var(--s4));
+  }
+
+  /* ── SECTIONS ── */
+  section { margin-bottom: var(--s7); }
+
+  .section-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: var(--s3);
+  }
+  h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: var(--s4);
+    line-height: 1.25;
+  }
+  p {
+    color: #3A4A3C;
+    font-size: var(--text-sm);
+    line-height: 1.8;
+  }
+
+  /* ── TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s5); }
+  .tag {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: var(--s1) var(--s3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink);
+    display: flex; align-items: center; gap: var(--s2);
+  }
+
+  /* ── INFO GRID ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--s6);
+  }
+  .info-cell {
+    background: var(--white);
+    padding: var(--s4);
+  }
+  .info-cell-lbl {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--mist);
+    margin-bottom: var(--s2);
+  }
+  .info-cell-val {
+    font-family: 'Source Serif 4', serif;
+    font-size: var(--text-lg);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .info-cell-sub {
+    font-size: var(--text-xs);
+    color: var(--mist);
+    margin-top: var(--s1);
+  }
+
+  /* ── ALERTS ── */
+  .alert {
+    border-radius: var(--radius-md);
+    padding: var(--s4);
+    margin-bottom: var(--s3);
+    display: flex; gap: var(--s3); align-items: flex-start;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+  .alert-warn  { background: #FFF8ED; border: 1px solid #F2D59B; color: #7A5000; }
+  .alert-danger{ background: #FFF0EE; border: 1px solid #F5B8B2; color: #7A1500; }
+  .alert-icon  { font-size: var(--text-base); flex-shrink: 0; margin-top: 2px; }
+  .alert strong { font-weight: 600; display: block; margin-bottom: var(--s1); }
+
+  /* ── ELEVATION CARD ── */
+  .elevation-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .elevation-header {
+    padding: var(--s4) var(--s4) var(--s2);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: var(--s2);
+  }
+  .elevation-header h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .elevation-meta {
+    display: flex; gap: var(--s4);
+    font-size: var(--text-xs);
+    color: var(--mist);
+  }
+  .elevation-meta strong { color: var(--ink); font-weight: 600; }
+  .elevation-chart { padding: 0 var(--s4) var(--s3); }
+
+  /* ── PHOTO GRID ── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 176px 176px;
+    gap: var(--s2);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--s2);
+  }
+  .photo-grid img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform .3s;
+    cursor: pointer;
+  }
+  .photo-grid img:hover { transform: scale(1.03); }
+  .photo-grid .big { grid-row: span 2; }
+  .photo-count {
+    font-size: var(--text-xs);
+    color: var(--mist);
+    text-align: right;
+    margin-bottom: var(--s5);
+  }
+  .photo-count a { color: var(--green); text-decoration: none; font-weight: 600; }
+
+  /* ── REVIEWS ── */
+  .reviews-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: var(--s4);
+  }
+  .review-sort {
+    font-size: var(--text-xs);
+    color: var(--mist);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: var(--s1) var(--s3);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--s4);
+    margin-bottom: var(--s3);
+  }
+  .review-top {
+    display: flex; align-items: center; gap: var(--s3);
+    margin-bottom: var(--s3);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Source Serif 4', serif;
+    font-size: var(--text-base);
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .avatar-green  { background: var(--green); }
+  .avatar-amber  { background: var(--amber); }
+  .avatar-brown  { background: #5C4033; }
+  .review-meta { flex: 1; }
+  .reviewer-name { font-weight: 600; font-size: var(--text-sm); }
+  .review-date   { font-size: var(--text-xs); color: var(--mist); margin-top: 2px; }
+  .review-stars  { display: flex; gap: 2px; font-size: var(--text-sm); color: var(--amber); }
+  .review-text   { font-size: var(--text-sm); color: #3A4A3C; line-height: 1.75; }
+  .review-tags   { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s3); }
+  .review-tag {
+    background: var(--stone);
+    border-radius: var(--radius-pill);
+    padding: var(--s1) var(--s3);
+    font-size: var(--text-xs);
+    color: var(--mist);
+    font-weight: 500;
+  }
+
+  /* ── SIDEBAR WIDGETS ── */
+  .widget {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--s4);
+  }
+  .widget-header {
+    padding: var(--s3) var(--s4);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Source Serif 4', serif;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .widget-body { padding: var(--s4); }
+
+  /* Map */
+  .map-preview {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #C8D8C4 0%, #A8C4A0 40%, #B8C8B2 100%);
+    position: relative; overflow: hidden;
+  }
+  .map-path { position: absolute; inset: 0; }
+  .map-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26,35,24,.6), transparent);
+    padding: var(--s3) var(--s4);
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .map-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: rgba(255,255,255,.9);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .map-expand {
+    background: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: var(--s1) var(--s3);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--green);
+    font-family: inherit;
+  }
+  .map-actions {
+    padding: var(--s3) var(--s4);
+    display: flex; gap: var(--s2);
+    border-top: 1px solid var(--border);
+  }
+  .map-actions .btn { flex: 1; justify-content: center; font-size: var(--text-xs); }
+
+  /* Weather */
+  .weather-row {
+    display: flex; align-items: center; gap: var(--s3);
+    margin-bottom: var(--s4);
+  }
+  .weather-icon { font-size: 2rem; line-height: 1; }
+  .weather-temp {
+    font-family: 'Source Serif 4', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .weather-desc { font-size: var(--text-xs); color: var(--mist); margin-top: var(--s1); }
+  .weather-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .weather-cell {
+    background: var(--stone);
+    border-radius: var(--radius-sm);
+    padding: var(--s2) var(--s3);
+  }
+  .weather-cell-lbl { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .07em; color: var(--mist); }
+  .weather-cell-val { font-size: var(--text-sm); font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+  /* Best months */
+  .months-grid { display: flex; gap: 4px; }
+  .month-bar   { flex: 1; text-align: center; }
+  .month-bar-fill {
+    height: 40px;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--s2);
+    background: var(--border);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .month-bar-inner {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(180deg, var(--amber-lt), var(--amber));
+  }
+  .month-bar-inner.off { background: var(--border); }
+  .month-bar-lbl { font-size: .625rem; color: var(--mist); font-weight: 600; }
+
+  /* Nearby trails */
+  .nearby-trail {
+    display: flex; gap: var(--s3); align-items: flex-start;
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nearby-trail:last-child { border-bottom: none; padding-bottom: 0; }
+  .nearby-thumb { width: 56px; height: 56px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+  .nearby-name  { font-weight: 600; font-size: var(--text-sm); margin-bottom: var(--s1); }
+  .nearby-meta  { font-size: var(--text-xs); color: var(--mist); }
+  .nearby-diff  {
+    display: inline-block;
+    font-size: .625rem;
+    font-weight: 700;
+    padding: 2px var(--s2);
+    border-radius: var(--radius-sm);
+    margin-left: var(--s2);
+    vertical-align: middle;
+  }
+  .diff-mod  { background: #E6F4EA; color: #2D7D46; }
+  .diff-hard { background: #FEE8E8; color: #C0392B; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.45);
+    text-align: center;
+    padding: var(--s6);
+    font-size: var(--text-xs);
+    line-height: 2;
+  }
+  footer a { color: var(--amber); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .page-body {
+      grid-template-columns: 1fr;
+      padding: var(--s5) var(--s4) var(--s7);
+    }
+    .side-col { position: static; }
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+    /* Stack action bar: rating above buttons */
+    .action-bar {
+      height: auto;
+      padding: var(--s3) var(--s4);
+      flex-wrap: wrap;
+      gap: var(--s3);
+    }
+    .rating-row { flex-basis: 100%; }
+    .nav { padding: 0 var(--s4); }
+    .hero-content { padding: var(--s5) var(--s4) var(--s6); }
+    .photo-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 140px 140px;
+    }
+    .photo-grid .big { grid-row: span 1; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.25rem; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .info-grid { grid-template-columns: 1fr; }
+    .action-btns { width: 100%; }
+    .action-btns .btn { flex: 1; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <a class="nav-logo" href="#">Bengaluru <span>Trails</span></a>
+  <div class="nav-links">
+    <a href="#">Explore</a>
+    <a href="#">Maps</a>
+    <a href="#">Community</a>
+    <a href="#" class="nav-cta">Download App</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Western Ghats · Karnataka</div>
+    <h1>Kumari Peak<br/>Forest Trail</h1>
+    <div class="hero-location">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Chikmagalur, Karnataka, India
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-val">11.2</span><span class="hero-stat-lbl">km</span></div>
+      <div class="hero-stat"><span class="hero-stat-val">980</span><span class="hero-stat-lbl">m gain</span></div>
+      <div class="hero-stat"><span class="hero-stat-val">5–7</span><span class="hero-stat-lbl">hours</span></div>
+      <div class="hero-stat"><span class="hero-stat-val">4.7</span><span class="hero-stat-lbl">rating</span></div>
+      <div class="hero-stat hero-stat--accent"><span class="hero-stat-val">Hard</span><span class="hero-stat-lbl">difficulty</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTION BAR -->
+<div class="action-bar">
+  <div class="rating-row">
+    <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="color:var(--border)">★</span></div>
+    <span class="rating-val">4.7</span>
+    <span class="rating-count">· 312 reviews</span>
+  </div>
+  <div class="action-btns">
+    <button class="btn btn-secondary">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Save
+    </button>
+    <button class="btn btn-secondary">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51L8.59 10.49"/></svg>
+      Share
+    </button>
+    <button class="btn btn-primary">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      View Map
+    </button>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+  <main>
+
+    <!-- OVERVIEW -->
+    <section>
+      <div class="tags">
+        <span class="tag">🌿 Dense forest</span>
+        <span class="tag">💧 River crossings</span>
+        <span class="tag">🦚 Wildlife sightings</span>
+        <span class="tag">☁️ Cloud cover</span>
+        <span class="tag">🚫 Dogs not allowed</span>
+        <span class="tag">🅿️ Permit required</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-cell">
+          <div class="info-cell-lbl">Distance</div>
+          <div class="info-cell-val">11.2 km</div>
+          <div class="info-cell-sub">Out &amp; back</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-lbl">Elevation gain</div>
+          <div class="info-cell-val">980 m</div>
+          <div class="info-cell-sub">Peak at 1,842 m</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-lbl">Duration</div>
+          <div class="info-cell-val">5–7 h</div>
+          <div class="info-cell-sub">Avg. pace</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-lbl">Trail type</div>
+          <div class="info-cell-val">Dirt path</div>
+          <div class="info-cell-sub">Narrow single track</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-lbl">Best season</div>
+          <div class="info-cell-val">Oct – Feb</div>
+          <div class="info-cell-sub">Post-monsoon</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-lbl">Difficulty</div>
+          <div class="info-cell-val" style="color:var(--red)">Hard</div>
+          <div class="info-cell-sub">Steep final ascent</div>
+        </div>
+      </div>
+      <p>Kumari Peak is one of the most rewarding summit trails in the Western Ghats, cutting through dense shola forest before breaking out onto bare rocky ridgelines with 360° views of the coffee and cardamom estates below. The trail begins at the Forest Department checkpost in Kemmanagundi and ascends steeply through bamboo groves and waterfalls before the final exposed scramble to the peak at 1,842 metres. The descent passes a pristine jungle stream where most hikers stop for lunch — plan your timing accordingly.</p>
+    </section>
+
+    <!-- ALERTS -->
+    <section>
+      <div class="section-label">Trail Alerts</div>
+      <div class="alert alert-danger">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>Permit closure — book before you go</strong>The Karnataka Forest Dept. limits entry to 40 trekkers per day. Book your slot at least 48 hours in advance via the official portal.</div>
+      </div>
+      <div class="alert alert-warn">
+        <span class="alert-icon">🌧️</span>
+        <div><strong>Leech season active (June – September)</strong>Heavy monsoon activity makes the trail extremely slippery and leech-infested. Not recommended during this period.</div>
+      </div>
+    </section>
+
+    <!-- ELEVATION -->
+    <section>
+      <div class="elevation-card">
+        <div class="elevation-header">
+          <h3>Elevation Profile</h3>
+          <div class="elevation-meta">
+            <span>Min <strong>862 m</strong></span>
+            <span>Max <strong>1,842 m</strong></span>
+            <span>Gain <strong>+980 m</strong></span>
+          </div>
+        </div>
+        <div class="elevation-chart">
+          <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+            <defs>
+              <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3D6B47" stop-opacity=".3"/>
+                <stop offset="100%" stop-color="#3D6B47" stop-opacity=".03"/>
+              </linearGradient>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3D6B47"/>
+                <stop offset="100%" stop-color="#D4892A"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="130" x2="720" y2="130" stroke="#E8E4DC" stroke-width="1"/>
+            <line x1="0" y1="95"  x2="720" y2="95"  stroke="#E8E4DC" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="60"  x2="720" y2="60"  stroke="#E8E4DC" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="25"  x2="720" y2="25"  stroke="#E8E4DC" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="4" y="134" font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif">862m</text>
+            <text x="4" y="99"  font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif">1,100m</text>
+            <text x="4" y="64"  font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif">1,400m</text>
+            <text x="4" y="29"  font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif">1,842m</text>
+            <path d="M40 128 C80 126 120 122 160 115 C200 108 240 100 280 88 C320 76 350 65 390 40 C420 22 440 20 460 22 C480 24 500 30 520 72 C540 100 570 118 620 126 L680 128 L680 135 L40 135 Z" fill="url(#elevGrad)"/>
+            <path d="M40 128 C80 126 120 122 160 115 C200 108 240 100 280 88 C320 76 350 65 390 40 C420 22 440 20 460 22 C480 24 500 30 520 72 C540 100 570 118 620 126 L680 128" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="445" cy="21" r="5" fill="var(--amber)" stroke="white" stroke-width="2"/>
+            <text x="450" y="14" font-size="9" fill="var(--amber)" font-weight="700" font-family="Inter,sans-serif">Summit</text>
+            <text x="40"  y="148" font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif" text-anchor="middle">0</text>
+            <text x="200" y="148" font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif" text-anchor="middle">2.8 km</text>
+            <text x="400" y="148" font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif" text-anchor="middle">5.6 km</text>
+            <text x="600" y="148" font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif" text-anchor="middle">8.4 km</text>
+            <text x="680" y="148" font-size="9" fill="#8A9B8E" font-family="Inter,sans-serif" text-anchor="middle">11.2</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOS -->
+    <section>
+      <div class="section-label">Community Photos</div>
+      <div class="photo-grid">
+        <img class="big" src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Forest trail overview" />
+        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=300&q=80" alt="Mountain view" />
+        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=300&q=80" alt="Trail path" />
+        <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=300&q=80" alt="Sunrise" />
+        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=300&q=80" alt="Valley view" />
+      </div>
+      <div class="photo-count">47 photos · <a href="#">Add yours</a></div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section>
+      <div class="reviews-header">
+        <div>
+          <div class="section-label">Reviews</div>
+          <h2 style="margin-bottom:0">What hikers say</h2>
+        </div>
+        <select class="review-sort">
+          <option>Most recent</option>
+          <option>Highest rated</option>
+          <option>Most helpful</option>
+        </select>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar avatar-green">R</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Riya Menon</div>
+            <div class="review-date">3 days ago · Chikmagalur</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <div class="review-text">Absolutely spectacular. Started at 5 AM with headlamps to catch the sunrise from the peak — worth every step. The shola forest section is genuinely magical, especially with the mist rolling through at dawn. The final scramble is real scrambling — hands and feet — so don't wear road shoes. We saw a Malabar giant squirrel twice on the way down!</div>
+        <div class="review-tags">
+          <span class="review-tag">🌅 Sunrise hike</span>
+          <span class="review-tag">Wildlife</span>
+          <span class="review-tag">October</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar avatar-amber">A</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Arjun Krishnaswamy</div>
+            <div class="review-date">1 week ago · Bengaluru</div>
+          </div>
+          <div class="review-stars">★★★★<span style="color:var(--border)">★</span></div>
+        </div>
+        <div class="review-text">Tough trail but the views from the ridge make you forget all about your lungs. The stream crossing at the 4 km mark was thigh-deep when we did it — poles are essential. The Forest Dept. permit system is a bit clunky but it does keep the trail from being overcrowded, which I appreciate. Bring 3 litres minimum, there's no resupply after the checkpost.</div>
+        <div class="review-tags">
+          <span class="review-tag">⛰️ Ridge views</span>
+          <span class="review-tag">Trekking poles</span>
+          <span class="review-tag">November</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar avatar-brown">P</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Preethi Sunder</div>
+            <div class="review-date">2 weeks ago · Mysuru</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <div class="review-text">One of the best trails in Karnataka. We camped at the saddle overnight and woke up to a complete sea of clouds below us. If you can do that version, do it — the official camping permit is the same portal as the day permit. The stars at night from 1,600m with no light pollution nearby is something else entirely.</div>
+        <div class="review-tags">
+          <span class="review-tag">⛺ Overnight camp</span>
+          <span class="review-tag">Stargazing</span>
+          <span class="review-tag">December</span>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:var(--s2)">Load 309 more reviews</button>
+    </section>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="side-col">
+
+    <div class="widget">
+      <div class="map-preview">
+        <svg class="map-path" viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="270" fill="#C8D8C0"/>
+          <ellipse cx="180" cy="100" rx="140" ry="90" fill="#B4C8AA" opacity=".6"/>
+          <ellipse cx="120" cy="160" rx="80"  ry="60"  fill="#A4B89A" opacity=".5"/>
+          <ellipse cx="260" cy="180" rx="70"  ry="50"  fill="#AAC0A0" opacity=".5"/>
+          <ellipse cx="180" cy="105" rx="110" ry="72"  fill="none" stroke="#9AB890" stroke-width="1" opacity=".7"/>
+          <ellipse cx="180" cy="105" rx="80"  ry="52"  fill="none" stroke="#8AAA80" stroke-width="1" opacity=".7"/>
+          <ellipse cx="180" cy="105" rx="52"  ry="34"  fill="none" stroke="#7A9A70" stroke-width="1" opacity=".7"/>
+          <ellipse cx="180" cy="105" rx="28"  ry="18"  fill="none" stroke="#6A8A60" stroke-width="1.2" opacity=".8"/>
+          <path d="M60 240 C75 220 90 205 105 190 C120 175 135 162 150 148 C165 134 170 120 178 108 C184 98 188 94 188 94" fill="none" stroke="#D4892A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,3"/>
+          <circle cx="60"  cy="240" r="6" fill="#3D6B47" stroke="white" stroke-width="2"/>
+          <text x="70" y="244" font-size="9" fill="#2A4B32" font-weight="700" font-family="Inter,sans-serif">Start</text>
+          <circle cx="188" cy="94"  r="7" fill="#D4892A" stroke="white" stroke-width="2.5"/>
+          <text x="198" y="98" font-size="9" fill="#7A4500" font-weight="700" font-family="Inter,sans-serif">Summit</text>
+          <path d="M20 200 C50 195 80 210 110 205 C140 200 160 190 190 195" fill="none" stroke="#8AB8D8" stroke-width="2" opacity=".8"/>
+        </svg>
+        <div class="map-overlay">
+          <span class="map-label">Trail map</span>
+          <button class="map-expand">Full screen ↗</button>
+        </div>
+      </div>
+      <div class="map-actions">
+        <button class="btn btn-primary">Download GPX</button>
+        <button class="btn btn-secondary">Offline map</button>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-header">Today at Trailhead</div>
+      <div class="widget-body">
+        <div class="weather-row">
+          <div class="weather-icon">⛅</div>
+          <div>
+            <div class="weather-temp">18°C</div>
+            <div class="weather-desc">Partly cloudy · Summit may be in cloud</div>
+          </div>
+        </div>
+        <div class="weather-grid">
+          <div class="weather-cell"><div class="weather-cell-lbl">Wind</div><div class="weather-cell-val">12 km/h NE</div></div>
+          <div class="weather-cell"><div class="weather-cell-lbl">Humidity</div><div class="weather-cell-val">74%</div></div>
+          <div class="weather-cell"><div class="weather-cell-lbl">Sunrise</div><div class="weather-cell-val">6:12 AM</div></div>
+          <div class="weather-cell"><div class="weather-cell-lbl">Sunset</div><div class="weather-cell-val">6:41 PM</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-header">Best time to visit</div>
+      <div class="widget-body">
+        <div class="months-grid">
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner" style="height:26px"></div></div><div class="month-bar-lbl">J</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner" style="height:22px"></div></div><div class="month-bar-lbl">F</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner off" style="height:14px"></div></div><div class="month-bar-lbl">M</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner off" style="height:6px"></div></div><div class="month-bar-lbl">A</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner off" style="height:4px"></div></div><div class="month-bar-lbl">M</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner off" style="height:2px"></div></div><div class="month-bar-lbl">J</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner off" style="height:2px"></div></div><div class="month-bar-lbl">J</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner off" style="height:4px"></div></div><div class="month-bar-lbl">A</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner" style="height:18px"></div></div><div class="month-bar-lbl">S</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner" style="height:38px"></div></div><div class="month-bar-lbl">O</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner" style="height:40px"></div></div><div class="month-bar-lbl">N</div></div>
+          <div class="month-bar"><div class="month-bar-fill"><div class="month-bar-inner" style="height:32px"></div></div><div class="month-bar-lbl">D</div></div>
+        </div>
+        <p style="font-size:var(--text-xs);color:var(--mist);margin-top:var(--s3);">October–February is ideal. Monsoon (Jun–Sep) closes the trail.</p>
+      </div>
+    </div>
+
+    <div class="widget">
+      <div class="widget-header">Nearby trails</div>
+      <div class="widget-body" style="padding-top:0;padding-bottom:0;">
+        <div class="nearby-trail">
+          <img class="nearby-thumb" src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=120&q=70" alt="Bababudangiri trail"/>
+          <div>
+            <div class="nearby-name">Bababudangiri Loop <span class="nearby-diff diff-mod">Moderate</span></div>
+            <div class="nearby-meta">7.4 km · +420 m · ★ 4.5</div>
+          </div>
+        </div>
+        <div class="nearby-trail">
+          <img class="nearby-thumb" src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=120&q=70" alt="Hebbe Falls trail"/>
+          <div>
+            <div class="nearby-name">Hebbe Falls Trail <span class="nearby-diff diff-mod">Moderate</span></div>
+            <div class="nearby-meta">5.8 km · +280 m · ★ 4.6</div>
+          </div>
+        </div>
+        <div class="nearby-trail">
+          <img class="nearby-thumb" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=120&q=70" alt="Mullayanagiri trail"/>
+          <div>
+            <div class="nearby-name">Mullayanagiri Summit <span class="nearby-diff diff-hard">Hard</span></div>
+            <div class="nearby-meta">9.1 km · +760 m · ★ 4.8</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<footer>
+  <p>© 2025 Bengaluru Trails · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></p>
+  <p>Trail data sourced from community contributions. Always verify conditions with the Karnataka Forest Dept. before hiking.</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight)
+      heroBg.style.transform = `scale(1.05) translateY(${window.scrollY * 0.2}px)`;
+  }, { passive: true });
+</script>
+</body>
+</html>
